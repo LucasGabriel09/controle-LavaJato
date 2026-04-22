@@ -1,0 +1,41 @@
+let carros = [];
+
+function adicionarCarro() {
+  let cliente = prompt("Nome do cliente:");
+  let servico = prompt("Tipo de serviço:");
+
+  if (!cliente || !servico) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  carros.push({ cliente, servico });
+  console.log("Carro adicionado!");
+}
+
+function listarCarros() {
+  if (carros.length === 0) {
+    console.log("Nenhum carro cadastrado.");
+    return;
+  }
+
+  console.log("Lista de atendimentos:");
+  carros.forEach((carro, index) => {
+    console.log(`${index} - ${carro.cliente} | ${carro.servico}`);
+  });
+
+  console.log("Total de carros:", carros.length);
+}
+
+function removerCarro() {
+  listarCarros();
+
+  let index = prompt("Digite o número do carro para remover:");
+
+  if (index >= 0 && index < carros.length) {
+    carros.splice(index, 1);
+    console.log("Carro removido!");
+  } else {
+    console.log("Índice inválido.");
+  }
+}
